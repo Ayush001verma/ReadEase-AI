@@ -1,0 +1,7 @@
+NeuroRead_AI_v2.docx
+venv/
+.env
+__pycache__/
+*.pyc
+.pytest_cache/
+_metadata/
