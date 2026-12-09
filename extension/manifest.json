@@ -29,7 +29,8 @@
         "<all_urls>"
       ],
       "js": [
-        "features/formatting.js"
+        "features/formatting.js",
+        "features/ai-text.js"
       ],
       "run_at": "document_idle"
     }
