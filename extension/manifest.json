@@ -30,7 +30,8 @@
       ],
       "js": [
         "features/formatting.js",
-        "features/ai-text.js"
+        "features/ai-text.js",
+        "features/focus-mode.js"
       ],
       "run_at": "document_idle"
     }
