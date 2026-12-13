@@ -32,7 +32,8 @@
         "features/formatting.js",
         "features/ai-text.js",
         "features/focus-mode.js",
-        "features/read-ruler.js"
+        "features/read-ruler.js",
+        "features/reader-mode.js"
       ],
       "run_at": "document_idle"
     }
