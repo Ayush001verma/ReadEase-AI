@@ -73,7 +73,7 @@ Install the Python Redis client with `python -m pip install redis` in the backen
 
 ## Model availability
 
-Groq model availability changes over time. A live check on December 26, 2026 found working text inference with `openai/gpt-oss-20b`. The checked account listed three configured text models, both audio models, and none of the configured vision models. Review `backend/app/core/model_pool.py` against the [current Groq model list](https://console.groq.com/docs/models) before relying on AI features.
+Groq model availability changes over time. A live check on December 26, 2026 found working text inference with `openai/gpt-oss-20b`. The text pool uses models listed for the checked account, and both audio models were listed. No configured vision models were available to that account. Review `backend/app/core/model_pool.py` against the [current Groq model list](https://console.groq.com/docs/models) before relying on AI features.
 
 ## API and tests
 

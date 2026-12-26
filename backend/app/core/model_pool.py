@@ -3,10 +3,7 @@ from app.core.rate_limit_monitor import rate_limit_monitor
 from typing import Optional
 
 POOLS = {
-    "text_pool": deque(["llama-3.1-8b-instant", "mixtral-8x7b-32768", "llama-3.1-70b-versatile",
-    "openai/gpt-oss-20b", "qwen/qwen3-32b", "moonshotai/kimi-k2-instruct-0905",
-    "moonshotai/kimi-k2-instruct", "openai/gpt-oss-120b", "groq/compound-mini",
-    "groq/compound", "allam-2-7b", "meta-llama/llama-4-scout-17b-16e-instruct"]),
+    "text_pool": deque(["openai/gpt-oss-20b", "openai/gpt-oss-120b", "qwen/qwen3.8-27b"]),
     "vision_pool": deque(["llama-3.2-11b-vision-preview", "meta-llama/llama-4-scout-17b-16e-instruct"]),
     "audio_pool": deque(["whisper-large-v3-turbo", "whisper-large-v3"])
 }

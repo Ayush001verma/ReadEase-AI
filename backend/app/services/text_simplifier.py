@@ -17,9 +17,9 @@ Your task is to simplify the provided text chunks to an 'Explain Like I'm 5' (EL
 
 RULES FOR SIMPLIFICATION:
 1. USE EXTREMELY SIMPLE LANGUAGE. If a word has more than 3 syllables, try to find a simpler one.
-2. AGGRESSIVE BREVITY: Reduce the word count by at least 40-50%.
-3. REMOVE ALL JARGON: Replace technical terms with easy-to-understand analogies or descriptions.
-4. ONE IDEA PER SENTENCE: Split every sentence that contains 'and', 'but', or 'which' into two short sentences.
+2. PRESERVE MEANING: Keep the key facts and relationships in each chunk. Do not add information.
+3. EXPLAIN JARGON: Replace technical terms with familiar words or short descriptions when possible.
+4. ONE IDEA PER SENTENCE: Split long sentences where it improves clarity.
 5. NO FILLER: Start directly with the simplified content.
 6. TARGET AUDIENCE: Write as if you are explaining this to a 10-year-old with short attention span.
 7. FORMAT AS BULLETS: Return the simplified text as a concise markdown bulleted list (e.g. using '-' or '*') instead of dense paragraphs.
@@ -41,7 +41,7 @@ Ensure the output 'simplified_chunks' array has the EXACT same length and order 
 parser = JsonOutputParser(pydantic_object=SimplificationResponse)
 
 def simplify_text_chunks(chunks: List[str]) -> List[str]:
-    """Takes a list of text strings and uses Groq Llama 3 70B to simplify them for ADHD."""
+    """Simplify text chunks with the configured Groq text model."""
     if not chunks:
         return []
     
