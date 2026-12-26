@@ -70,3 +70,47 @@ The API is available at [localhost:8000](http://localhost:8000), with interactiv
 ### Optional Redis cache
 
 Install the Python Redis client with `python -m pip install redis` in the backend environment and set `REDIS_URL` in `.env`. Without Redis, the backend uses an in-memory cache.
+
+## Model availability
+
+Groq model availability changes over time. A live check on December 26, 2026 found working text inference with `openai/gpt-oss-20b`. The checked account listed three configured text models, both audio models, and none of the configured vision models. Review `backend/app/core/model_pool.py` against the [current Groq model list](https://console.groq.com/docs/models) before relying on AI features.
+
+## API and tests
+
+| Endpoint | Purpose |
+| --- | --- |
+| `GET /health` | Check backend health |
+| `POST /simplify` | Simplify text chunks |
+| `POST /cam-score` | Estimate reading difficulty |
+| `POST /analyze-tone` | Analyze tone |
+| `POST /analyze-focus` | Map primary page content |
+| `POST /focus-reader` | Structure reading content |
+| `POST /explain-image` | Explain an image |
+| `POST /voice` | Transcribe audio and infer an intent |
+
+Run the tests from `backend` after installing the requirements.
+
+```powershell
+.\venv\Scripts\python.exe -m pytest -q
+```
+
+The automated tests use mocks for AI responses and do not verify live model availability.
+
+## Project layout
+
+```text
+backend/
+  app/api/       HTTP routes
+  app/core/      Configuration, model pools, and caching
+  app/schemas/   Request and response models
+  app/services/  Reading and media features
+  tests/         Automated tests
+extension/
+  features/      Page-level reading tools
+  popup/         Extension controls
+  manifest.json  Chrome extension entry point
+```
+
+## History note
+
+The original project was provided without Git history. The dated commits in this repository reconstruct a logical development sequence from the supplied source; their dates do not record when the work was originally performed.
